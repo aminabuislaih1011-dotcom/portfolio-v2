@@ -120,25 +120,26 @@
             content: ""; position: absolute; left: 50%; top: 50%; width: 5%; height: 5%;
             transform: translate(-50%, -50%); border-radius: 50%; background: var(--ink);
         }
-        .vinyl-mark { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 6rem); line-height: 1; transform: translateY(-72%); }
+        .vinyl-mark { font-family: var(--display); font-size: clamp(1.8rem, 4.4vw, 4.4rem); line-height: 1; transform: translateY(-62%); }
         .vinyl-mark b { font-weight: 400; color: var(--paper); }
         .vinyl-text { position: absolute; bottom: 18%; left: 0; right: 0; font-size: clamp(.55rem, .9vw, .85rem); font-weight: 700; }
+        .vinyl-name { position: absolute; top: 24%; left: 8%; right: 8%; font-family: var(--display); text-transform: uppercase; font-size: clamp(.95rem, 2vw, 1.9rem); line-height: 1; }
+        .vinyl-name b { font-weight: 400; color: var(--paper); }
         .vinyl.is-spinning .vinyl-disc { animation: spin 1.8s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .hero-title {
             align-self: end;
             font-family: var(--display); font-weight: 400; text-transform: uppercase;
-            font-size: clamp(5.5rem, 26vw, 16.5rem); line-height: .84; letter-spacing: -0.01em;
+            font-size: clamp(4.2rem, 19.5vw, 17rem); line-height: .84; letter-spacing: -0.01em;
         }
         .hero-title .line { display: block; overflow: hidden; padding-bottom: .02em; }
         .hero-title .line > span { display: block; transform: translateY(105%); animation: rise 1s cubic-bezier(.2,.8,.2,1) forwards; }
         .hero-title .line:nth-child(2) > span { animation-delay: .12s; }
-        .hero-title .line:nth-child(3) > span { animation-delay: .24s; }
         .hero-title .dot { color: var(--gold); }
         @keyframes rise { to { transform: translateY(0); } }
 
         .hero-foot {
-            display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem;
+            display: grid; grid-template-columns: 1fr; gap: 1.6rem;
             margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line);
             opacity: 0; animation: fade .8s ease forwards .6s;
         }
@@ -146,7 +147,7 @@
         @keyframes slide-out-sm { to { transform: translate(0, 0); } }
         .hero-intro { max-width: 34rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; }
         .hero-intro em { font-style: normal; color: var(--ash); display: block; font-size: .95rem; margin-top: .6rem; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 
         .btn {
             display: inline-flex; align-items: center; gap: .6rem;
@@ -330,15 +331,14 @@
     <main id="top">
         <header class="hero">
             <div class="vinyl" aria-hidden="true">
-                <div class="vinyl-disc"><div class="vinyl-label"><span class="vinyl-mark">A<b>.</b></span><span class="vinyl-text">Selected Works 2026</span></div></div>
+                <div class="vinyl-disc"><div class="vinyl-label"><span class="vinyl-name">Amin Abu Islaih<b>.</b></span><span class="vinyl-text">Selected Works 2026</span></div></div>
             </div>
-            <h1 class="hero-title" aria-label="Amin Abu Islaih">
-                <span class="line"><span>Amin</span></span>
-                <span class="line"><span>Abu</span></span>
-                <span class="line"><span>Islaih<span class="dot">.</span></span></span>
+            <h1 class="hero-title" aria-label="Sound strategy.">
+                <span class="line"><span>Sound</span></span>
+                <span class="line"><span>Strategy<span class="dot">.</span></span></span>
             </h1>
             <div class="hero-foot">
-                <p class="hero-intro">Digital marketing and CRM strategist in Rome. Seven years turning campaigns into results you can measure.
+                <p class="hero-intro">I'm Amin Abu Islaih, a digital marketing and CRM strategist in Rome. Seven years turning campaigns into results you can measure.
                     <em>Selected Works 2026: Five tracks and two B&#8209;sides, each chapter with its own song.</em></p>
                 <div class="hero-actions">
                     <button class="btn btn-gold js-start" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play the soundtrack</button>
