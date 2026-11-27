@@ -4,1189 +4,705 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amin Abu Islaih — Strategic & Creative Portfolio</title>
+    <meta name="description" content="Amin Abu Islaih, digital marketing and CRM strategist in Rome. Seven years of work for Vodafone Business, Lamborghini, Enel X Way, Telepass and more.">
+    <meta property="og:title" content="Amin Abu Islaih — Selected Works 2026">
+    <meta property="og:description" content="Digital marketing and CRM strategist. A portfolio in 7 tracks.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#000000">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23000'/><text x='29' y='47' text-anchor='middle' font-family='Montserrat,Arial,sans-serif' font-weight='900' font-size='42' fill='%23fff'>A</text><circle cx='50' cy='44' r='5' fill='%23d4af37'/></svg>">
 
-    <!-- Google Fonts (Montserrat & Inter per il font da CV) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
 
     <style>
-        /* --- RESET ANTI-OVERFLOW TOTALE --- */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        /* =========================================================
+           TOKENS
+           ink #000 · paper #F2F0EB · gold #D4AF37 · ash #8E8C87 · groove #1C1C1C
+        ========================================================= */
+        :root {
+            --ink: #000000;
+            --paper: #F2F0EB;
+            --gold: #D4AF37;
+            --ash: #8E8C87;
+            --groove: #1C1C1C;
+            --line: rgba(242, 240, 235, 0.14);
+            --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+            --text: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --pad: clamp(1.25rem, 4vw, 3.5rem);
+            --max: 1440px;
         }
 
-        html, body {
-            width: 100%;
-            max-width: 100vw;
-            overflow-x: hidden !important;
-            background-color: #000000;
-            color: #f8f8f8;
-            font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        html, body { overflow-x: hidden; }
+        body {
+            background: var(--ink);
+            color: var(--paper);
+            font-family: var(--text);
+            font-size: 1.0625rem;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
         }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; }
+        ::selection { background: var(--gold); color: var(--ink); }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        #about, #tracklist, #contact { scroll-margin-top: 72px; }
 
-        :root {
-            --bg-dark: #000000;
-            --bg-card: #0d0d0f;
-            --border-editorial: rgba(255, 255, 255, 0.15);
-            --border-hover: rgba(255, 255, 255, 0.5);
-            --text-main: #f8f8f8;
-            --text-muted: #a0a0a0;
-            --accent-gold: #d4af37;
-            --font-main: 'Montserrat', 'Inter', sans-serif;
-            --transition: all 0.4s ease;
+        /* =========================================================
+           NAV
+        ========================================================= */
+        .nav {
+            position: fixed; inset: 0 0 auto 0; z-index: 50;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            padding: 1rem var(--pad);
+            background: linear-gradient(to bottom, rgba(0,0,0,.92), rgba(0,0,0,0));
         }
+        .logo { font-family: var(--text); font-weight: 700; font-size: 1.05rem; text-decoration: none; letter-spacing: -0.01em; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; align-items: center; gap: clamp(0.9rem, 2.5vw, 2rem); list-style: none; }
+        .nav-links a { text-decoration: none; font-size: 0.95rem; color: var(--ash); transition: color .2s; }
+        .nav-links a:hover { color: var(--paper); }
 
-        /* --- PRELOADER --- */
-        #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background: #000000;
-            z-index: 10000;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        .sound-toggle {
+            display: inline-flex; align-items: center; gap: .55rem;
+            font: 500 0.9rem/1 var(--text); color: var(--paper);
+            background: transparent; border: 1px solid var(--line); border-radius: 999px;
+            padding: .55rem .95rem; cursor: pointer; transition: border-color .2s, color .2s;
         }
+        .sound-toggle:hover { border-color: var(--gold); }
+        .sound-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
 
-        #preloader.loaded { transform: translateY(-100%); }
+        /* Equalizer: still when idle, moving only while music plays */
+        .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+        .eq i { display: block; width: 3px; height: 4px; background: currentColor; border-radius: 1px; }
+        .eq i:nth-child(2) { height: 9px; } .eq i:nth-child(3) { height: 6px; }
+        .is-playing .eq i { animation: eq .9s ease-in-out infinite; }
+        .is-playing .eq i:nth-child(2) { animation-delay: -.3s; } .is-playing .eq i:nth-child(3) { animation-delay: -.6s; }
+        @keyframes eq { 0%,100% { height: 3px; } 50% { height: 12px; } }
 
-        .loader-title {
-            font-family: var(--font-main);
-            font-size: clamp(2rem, 5vw, 4rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-            color: #ffffff;
-            margin-bottom: 1.5rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInText 1s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+        /* =========================================================
+           HERO — the album cover
+        ========================================================= */
+        .hero {
+            position: relative; min-height: 100svh;
+            display: grid; grid-template-rows: 1fr auto;
+            padding: 6.5rem var(--pad) 2.5rem;
+            max-width: var(--max); margin: 0 auto;
+            isolation: isolate;
         }
-
-        .loader-bar {
-            width: 140px;
-            height: 3px;
-            background: rgba(255, 255, 255, 0.1);
-            position: relative;
-            overflow: hidden;
+        .hero-art {
+            position: absolute; z-index: -1; right: var(--pad); top: 6rem;
+            width: min(44vw, 560px); aspect-ratio: 1; object-fit: cover;
+            filter: grayscale(1) contrast(1.1); opacity: .32;
         }
-
-        .loader-progress {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 0%;
-            background: #ffffff;
-            animation: loadProgress 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s;
+        .hero-title {
+            align-self: end;
+            font-family: var(--display); font-weight: 400; text-transform: uppercase;
+            font-size: clamp(5.5rem, 26vw, 16.5rem); line-height: .84; letter-spacing: -0.01em;
         }
+        .hero-title .line { display: block; overflow: hidden; padding-bottom: .02em; }
+        .hero-title .line > span { display: block; transform: translateY(105%); animation: rise 1s cubic-bezier(.2,.8,.2,1) forwards; }
+        .hero-title .line:nth-child(2) > span { animation-delay: .12s; }
+        .hero-title .line:nth-child(3) > span { animation-delay: .24s; }
+        .hero-title .dot { color: var(--gold); }
+        @keyframes rise { to { transform: translateY(0); } }
 
-        @keyframes fadeInText { to { opacity: 1; transform: translateY(0); } }
-        @keyframes loadProgress { to { width: 100%; } }
-
-        /* --- CUSTOM CURSOR (DESKTOP) --- */
-        @media (min-width: 993px) {
-            #custom-cursor {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 12px;
-                height: 12px;
-                background-color: #ffffff;
-                border-radius: 50%;
-                pointer-events: none;
-                z-index: 9999;
-                transform: translate(-50%, -50%);
-                transition: width 0.3s ease, height 0.3s ease;
-                mix-blend-mode: difference;
-            }
-            #custom-cursor.hovered {
-                width: 60px;
-                height: 60px;
-            }
+        .hero-foot {
+            display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem;
+            margin-top: 2.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line);
+            opacity: 0; animation: fade .8s ease forwards .6s;
         }
+        @keyframes fade { to { opacity: 1; } }
+        .hero-intro { max-width: 34rem; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; }
+        .hero-intro em { font-style: normal; color: var(--ash); display: block; font-size: .95rem; margin-top: .6rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
 
-        /* --- NAVIGATION --- */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-editorial);
+        .btn {
+            display: inline-flex; align-items: center; gap: .6rem;
+            font: 700 1rem/1 var(--text); text-decoration: none; cursor: pointer;
+            padding: 1rem 1.4rem; border-radius: 999px; border: 1px solid transparent;
+            transition: background .2s, color .2s, border-color .2s;
         }
+        .btn-gold { background: var(--gold); color: var(--ink); }
+        .btn-gold:hover { background: var(--paper); }
+        .btn-line { border-color: rgba(242,240,235,.35); color: var(--paper); background: transparent; }
+        .btn-line:hover { border-color: var(--paper); }
+        .btn svg { width: 14px; height: 14px; fill: currentColor; }
 
-        .nav-container {
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 1.2rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .roll {
+            max-width: var(--max); margin: 0 auto; padding: 1.6rem var(--pad) 3rem;
+            color: var(--ash); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.7;
         }
+        .roll b { color: var(--paper); font-weight: 500; }
 
-        .logo {
-            font-family: var(--font-main);
-            font-size: 1.2rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: #ffffff;
-            text-decoration: none;
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+        .about { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 9vw, 8rem) var(--pad); border-top: 1px solid var(--line); }
+        .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+        .about-lead { font-family: var(--display); text-transform: uppercase; font-weight: 400; font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: .95; }
+        .about-text p { color: var(--ash); margin-bottom: 1rem; max-width: 36rem; }
+        .about-text p:first-child { color: var(--paper); font-size: 1.2rem; line-height: 1.5; }
+
+        .skills { margin-top: clamp(3rem, 7vw, 6rem); list-style: none; border-top: 1px solid var(--line); }
+        .skills li {
+            display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start;
+            padding: 1.5rem 0; border-bottom: 1px solid var(--line);
         }
+        .skills h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; }
+        .skills p { color: var(--ash); max-width: 40rem; padding-top: .35rem; }
 
-        .logo span { color: var(--accent-gold); }
+        /* =========================================================
+           TRACKLIST
+        ========================================================= */
+        .tracklist { max-width: var(--max); margin: 0 auto; padding: clamp(4rem, 9vw, 8rem) var(--pad) 2rem; border-top: 1px solid var(--line); }
+        .tracklist-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: end; margin-bottom: clamp(3rem, 7vw, 6rem); }
+        .tracklist-head h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(4rem, 12vw, 11rem); line-height: .85; }
+        .tracklist-head p { color: var(--ash); max-width: 26rem; }
+        .tracklist-head p b { color: var(--paper); font-weight: 500; }
 
-        nav ul {
-            display: flex;
-            gap: 1.2rem;
-            list-style: none;
+        .track {
+            display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem);
+            padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line);
         }
+        .track-meta { position: sticky; top: 6rem; align-self: start; }
+        .track-no { display: block; font-family: var(--display); font-size: 1.1rem; color: var(--ash); margin-bottom: .6rem; transition: color .3s; }
+        .track.is-current .track-no { color: var(--gold); }
+        .track-name { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.8rem, 6.2vw, 5.8rem); line-height: .9; overflow-wrap: anywhere; }
+        .track-role { margin-top: 1rem; font-size: 1.1rem; }
+        .track-period { display: block; color: var(--ash); font-size: .95rem; }
 
-        nav a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: var(--transition);
+        .track-play {
+            display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.4rem;
+            font: 500 .95rem/1 var(--text); color: var(--paper); background: transparent;
+            border: 1px solid var(--line); border-radius: 999px; padding: .7rem 1.05rem; cursor: pointer;
+            transition: border-color .2s, color .2s;
         }
+        .track-play:hover { border-color: var(--gold); }
+        .track-play.is-playing { color: var(--gold); border-color: var(--gold); }
 
-        nav a:hover { color: #ffffff; }
+        .facts { display: flex; flex-wrap: wrap; gap: 1.2rem 2.4rem; margin-top: 2rem; }
+        .facts dt { font-family: var(--display); font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; color: var(--gold); }
+        .facts dd { color: var(--ash); font-size: .95rem; margin-top: .3rem; }
+        .clients { margin-top: 2rem; font-size: 1.05rem; }
+        .clients span { display: block; color: var(--ash); font-size: .9rem; margin-bottom: .2rem; }
 
-        /* --- HERO --- */
-        #home {
-            position: relative;
-            min-height: 80vh;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8rem 1.5rem 4rem;
-            overflow: hidden;
+        .track-cards { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2.4vw, 2rem); }
+        .card { background: var(--groove); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+        .card-img { aspect-ratio: 1 / 1; overflow: hidden; background: #262626; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85); transition: filter .5s ease; }
+        .card:hover .card-img img { filter: grayscale(0); }
+        .card-body { padding: 1.3rem 1.3rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+        .card h4 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; margin-bottom: .5rem; }
+        .card p { color: var(--ash); font-size: .97rem; line-height: 1.55; }
+        .card-metric { margin-top: auto; padding-top: 1.3rem; display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; }
+        .metric-value { font-family: var(--display); font-size: 2.6rem; line-height: 1; color: var(--gold); }
+        .metric-label { color: var(--paper); font-size: .92rem; line-height: 1.3; }
+
+        .interlude { padding: clamp(4rem, 9vw, 7rem) 0; border-top: 1px solid var(--line); }
+        .interlude p {
+            font-family: var(--display); text-transform: uppercase; font-weight: 400;
+            font-size: clamp(2.4rem, 6.5vw, 6rem); line-height: .95; max-width: 15ch;
         }
+        .interlude p::before { content: "“"; color: var(--gold); }
+        .interlude p::after { content: "”"; color: var(--gold); }
 
-        .hero-bg-image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0.25;
-            filter: grayscale(100%);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            text-align: center;
-            width: 100%;
-        }
-
-        .hero-tag {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--accent-gold);
-            font-weight: 700;
-            margin-bottom: 1.2rem;
-            display: inline-block;
-        }
-
-        .hero-content h1 {
-            font-family: var(--font-main);
-            font-size: clamp(2.2rem, 6.5vw, 5rem);
-            font-weight: 900;
-            letter-spacing: -1.5px;
-            line-height: 1.1;
-            margin-bottom: 1.2rem;
-        }
-
-        .hero-content h1 i {
-            font-style: normal;
-            color: var(--accent-gold);
-        }
-
-        .hero-content p {
-            font-size: clamp(0.95rem, 2vw, 1.2rem);
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto;
-            font-weight: 400;
-        }
-
-        /* --- CARDS SECTION (ABOUT) --- */
-        .horizontal-section-outer {
-            width: 100%;
-            border-top: 1px solid var(--border-editorial);
-            border-bottom: 1px solid var(--border-editorial);
-            background: #050505;
-            padding: 3.5rem 1.5rem;
-        }
-
-        .horizontal-scroll-container {
-            display: flex;
-            gap: 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .horizontal-scroll-container::-webkit-scrollbar { display: none; }
-
-        .horizontal-card {
-            flex: 0 0 280px;
-            max-width: 80vw;
-            scroll-snap-align: center;
-            background: var(--bg-card);
-            border: 1px solid var(--border-editorial);
-            padding: 2rem 1.5rem;
-            border-radius: 6px;
-        }
-
-        .horizontal-card-num {
-            font-family: var(--font-main);
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--accent-gold);
-            margin-bottom: 0.8rem;
-        }
-
-        .horizontal-card h3 {
-            font-family: var(--font-main);
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 0.8rem;
-            color: #ffffff;
-        }
-
-        .horizontal-card p {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-        }
-
-        /* --- BANNER --- */
-        .parallax-mood-fullscreen {
-            position: relative;
-            padding: 5rem 1.5rem;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #09090b;
-            border-bottom: 1px solid var(--border-editorial);
-            text-align: center;
-        }
-
-        .parallax-mood-overlay h4 {
-            font-family: var(--font-main);
-            font-size: clamp(1.3rem, 3.5vw, 2.5rem);
-            font-weight: 700;
-            color: #ffffff;
-            max-width: 900px;
-            line-height: 1.3;
-        }
-
-        /* --- SECTIONS --- */
-        section {
-            padding: 4rem 1.5rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(25px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .reveal-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-header {
-            margin-bottom: 2.5rem;
-            border-bottom: 1px solid var(--border-editorial);
-            padding-bottom: 1.2rem;
-        }
-
-        .section-tag {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: var(--accent-gold);
-            font-weight: 700;
-            margin-bottom: 0.4rem;
-            display: block;
-        }
-
-        .section-title {
-            font-family: var(--font-main);
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        /* --- AGENCIES & SPOTIFY PLAYER --- */
-        .agency-block {
-            margin-top: 3.5rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid var(--border-editorial);
-        }
-
-        .agency-block:first-of-type {
-            margin-top: 0;
-            border-top: none;
-            padding-top: 0;
-        }
-
-        .agency-name {
-            font-family: var(--font-main);
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .agency-intro {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 1.2rem;
-            font-weight: 500;
-        }
-
-        .spotify-wrapper {
-            width: 100%;
-            margin-bottom: 1.5rem;
-            border-radius: 12px;
-            overflow: hidden;
-            background: #121212;
-            height: 152px;
-        }
-
-        .spotify-wrapper iframe {
-            border-radius: 12px;
-            width: 100%;
-            height: 152px;
-            border: 0;
-            display: block;
-        }
-
-        /* --- GRID RESPONSIVE & FOTO QUADRATE SUI MOBILE --- */
-        .editorial-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-            width: 100%;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-editorial);
-            overflow: hidden;
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-        }
-
-        /* Foto sempre quadrate sia Mobile che Desktop */
-        .project-img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            overflow: hidden;
-        }
-
-        .project-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(20%);
-        }
-
-        .project-content {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .project-title {
-            font-family: var(--font-main);
-            font-size: 1.25rem;
-            margin-bottom: 0.6rem;
-            font-weight: 700;
-        }
-
-        .project-desc {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .project-metrics {
-            margin-top: auto;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border-editorial);
-        }
-
-        .metric-value {
-            font-size: 1.8rem;
-            font-weight: 800;
-            line-height: 1;
-            color: #ffffff;
-        }
-
-        .metric-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 0.2rem;
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-
-        .agency-summary-banner {
-            background: var(--bg-card);
-            border: 1px solid var(--border-editorial);
-            padding: 1.5rem;
-            margin-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            border-radius: 6px;
-        }
-
-        .agency-summary-number {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .agency-summary-label {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .agency-clients-list {
-            font-size: 0.75rem;
-            color: var(--accent-gold);
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        /* --- CONTACT & FOOTER --- */
-        #contact {
-            text-align: center;
-            padding: 4rem 1.5rem;
-        }
-
-        .contact-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-editorial);
-            padding: 2.5rem 1.2rem;
-            border-radius: 6px;
-        }
-
-        .btn-contact {
-            display: inline-block;
-            margin-top: 1.5rem;
-            padding: 1rem 2rem;
-            background: #ffffff;
-            color: #000000;
-            font-weight: 800;
-            font-size: 0.75rem;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        .btn-contact:hover {
-            background: var(--accent-gold);
-            color: #000000;
-        }
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+        .contact { max-width: var(--max); margin: 0 auto; padding: clamp(5rem, 10vw, 9rem) var(--pad) clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
+        .contact h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(4rem, 13vw, 12.5rem); line-height: .92; }
+        .contact h2 span { color: var(--gold); }
+        .contact-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; margin-top: 2.5rem; }
+        .contact-row p { color: var(--ash); max-width: 30rem; }
+        .contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+        .mail-link { display: inline-block; margin-top: 1.2rem; font-size: clamp(1.1rem, 2.4vw, 1.6rem); text-decoration: none; border-bottom: 1px solid var(--gold); }
+        .mail-link:hover { color: var(--gold); }
 
         footer {
-            border-top: 1px solid var(--border-editorial);
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.75rem;
+            max-width: var(--max); margin: 0 auto; padding: 1.8rem var(--pad) 7rem;
+            display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+            color: var(--ash); font-size: .9rem; border-top: 1px solid var(--line);
         }
 
-        /* --- DESKTOP BREAKPOINTS --- */
-        @media (min-width: 768px) {
-            .editorial-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 2rem;
-            }
-
-            .agency-summary-banner {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-            }
+        /* =========================================================
+           NOW PLAYING
+        ========================================================= */
+        .player {
+            position: fixed; z-index: 60; right: 1rem; bottom: 1rem; width: min(340px, calc(100vw - 2rem));
+            background: rgba(20,20,20,.96); border: 1px solid var(--line); border-radius: 14px;
+            padding: .8rem .8rem .7rem; box-shadow: 0 18px 50px rgba(0,0,0,.6);
+            transform: translateY(140%); transition: transform .45s cubic-bezier(.2,.8,.2,1);
         }
+        .player.is-open { transform: translateY(0); }
+        .player-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .6rem; }
+        .player-title { font-size: .9rem; line-height: 1.3; }
+        .player-title small { display: block; color: var(--ash); font-size: .8rem; }
+        .player-close { background: none; border: 0; color: var(--ash); font: 500 .85rem var(--text); cursor: pointer; padding: .3rem; }
+        .player-close:hover { color: var(--paper); }
+        .player-embed { border-radius: 10px; overflow: hidden; min-height: 80px; background: #282828; }
+        .player-embed iframe { display: block; width: 100%; height: 80px; border: 0; }
+        .player-note { color: var(--ash); font-size: .75rem; margin-top: .5rem; }
 
-        /* =========================================
-           UI REFINEMENTS
-        ========================================= */
-        html { scroll-behavior: smooth; }
-        #about, #projects, #contact { scroll-margin-top: 70px; }
-        ::selection { background: var(--accent-gold); color: #000; }
-        a:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
-
-        /* Hero: vignettatura per far risaltare il testo + CTA */
-        #home::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.85) 75%, #000 100%);
-            z-index: 1;
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 900px) {
+            .about-grid, .tracklist-head, .contact-row { grid-template-columns: 1fr; }
+            .track { grid-template-columns: 1fr; }
+            .track-meta { position: static; }
+            .hero-foot { grid-template-columns: 1fr; }
+            .hero-actions { justify-content: flex-start; }
+            .hero-art { width: 70vw; top: 5.5rem; opacity: .25; }
+            .skills li { grid-template-columns: 1fr; gap: .5rem; }
         }
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            justify-content: center;
-            margin-top: 2.2rem;
+        @media (max-width: 600px) {
+            .nav-links .hide-sm { display: none; }
+            .track-cards { grid-template-columns: 1fr; }
+            .sound-toggle .sound-label { display: none; }
+            .sound-toggle { padding: .6rem .75rem; }
         }
-        .hero-actions .btn-contact, .contact-actions .btn-contact { margin-top: 0; }
-
-        .btn-ghost {
-            display: inline-block;
-            padding: 1rem 2rem;
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid var(--border-hover);
-            font-weight: 800;
-            font-size: 0.75rem;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-        .btn-ghost:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
-
-        /* Card About */
-        .horizontal-card { transition: var(--transition); }
-        .horizontal-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
-
-        /* Banner citazioni: filetto oro */
-        .parallax-mood-overlay::before {
-            content: "";
-            display: block;
-            width: 40px;
-            height: 2px;
-            background: var(--accent-gold);
-            margin: 0 auto 1.5rem;
-        }
-
-        /* Fix doppia linea sotto "Selected Works" (:first-of-type non funzionava) */
-        .section-header + .agency-block { margin-top: 0; border-top: none; padding-top: 0; }
-
-        /* Header agenzia: nome + ruolo come badge */
-        .agency-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.6rem 1rem;
-            margin-bottom: 1.5rem;
-        }
-        .agency-name { line-height: 1.1; }
-        .agency-intro {
-            margin-bottom: 0;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--accent-gold);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 0.4rem 0.9rem;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        /* Card progetto: hover */
-        .project-card { transition: border-color 0.4s ease, transform 0.4s ease; }
-        .project-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
-        .project-img img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease; }
-        .project-card:hover .project-img img { transform: scale(1.04); filter: grayscale(0%); }
-        .metric-value { color: var(--accent-gold); }
-
-        /* Banner riepilogo: divisori tra le colonne */
-        .agency-summary-banner > div + div {
-            border-top: 1px solid var(--border-editorial);
-            padding-top: 1.2rem;
-        }
-
-        /* Contatti */
-        .contact-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            justify-content: center;
-            margin-top: 1.8rem;
-        }
-
-        @media (min-width: 768px) {
-            .agency-summary-banner > div + div {
-                border-top: none;
-                padding-top: 0;
-                border-left: 1px solid var(--border-editorial);
-                padding-left: 1.5rem;
-            }
-            .contact-box { padding: 4rem 2rem; }
-        }
-
-        /* About: 5 card in riga sugli schermi grandi, carosello sotto */
-        @media (min-width: 1200px) {
-            .horizontal-scroll-container {
-                display: grid;
-                grid-template-columns: repeat(5, 1fr);
-                gap: 1.2rem;
-                overflow-x: visible;
-            }
-            .horizontal-card { flex: none; max-width: 100%; padding: 1.8rem 1.4rem; }
-            .horizontal-card h3 { font-size: 1.05rem; }
-        }
-        @media (min-width: 768px) and (max-width: 1199px) {
-            .horizontal-card { flex: 0 0 300px; }
-        }
-
-        /* Nav su schermi piccoli */
-        @media (max-width: 480px) {
-            .logo { font-size: 1rem; }
-            nav ul { gap: 0.9rem; }
-            nav a { font-size: 0.68rem; letter-spacing: 0.5px; }
-        }
-
-        /* Rispetto di "riduci animazioni" */
         @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-            .reveal-on-scroll { opacity: 1; transform: none; }
             html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .hero-title .line > span { transform: none; }
+            .hero-foot { opacity: 1; }
         }
     </style>
-    <noscript><style>.reveal-on-scroll{opacity:1;transform:none}#preloader{display:none}</style></noscript>
 </head>
 <body>
 
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="loader-title">Amin Abu Islaih</div>
-        <div class="loader-bar"><div class="loader-progress"></div></div>
-    </div>
+    <nav class="nav" aria-label="Main">
+        <a href="#top" class="logo">Amin Abu Islaih<span>.</span></a>
+        <ul class="nav-links">
+            <li class="hide-sm"><a href="#about">About</a></li>
+            <li class="hide-sm"><a href="#tracklist">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li>
+                <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn the soundtrack on">
+                    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="sound-label">Sound off</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
 
-    <!-- CURSOR DESKTOP -->
-    <div id="custom-cursor"></div>
-
-    <!-- HEADER -->
-    <header>
-        <div class="nav-container">
-            <a href="#home" class="logo">Amin Abu Islaih<span>.</span></a>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Work</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- HERO SECTION -->
-    <section id="home">
-        <img class="hero-bg-image" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Hero background">
-        <div class="hero-content">
-            <span class="hero-tag">Selected Works 2026</span>
-            <h1>Digital & Brand <i>Strategist</i></h1>
-            <p>Crafting high-impact digital communication, brand identities, and scalable growth strategies for industry-leading clients.</p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn-contact">View Work</a>
-                <a href="Amin_Abu_Islaih_CV.pdf" class="btn-ghost" download>Download CV</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CARDS SECTION ABOUT -->
-    <div id="about" class="horizontal-section-outer">
-        <div class="horizontal-scroll-container">
-            <div class="horizontal-card">
-                <div class="horizontal-card-num">01.</div>
-                <h3>Digital Strategy</h3>
-                <p>Omnichannel strategies across owned, paid and earned media, brand positioning and storytelling frameworks that turn vision and mission into growth.</p>
-            </div>
-            <div class="horizontal-card">
-                <div class="horizontal-card-num">02.</div>
-                <h3>Performance Marketing &amp; ADV</h3>
-                <p>Meta and Google Ads campaigns for lead generation and conversion, budget allocation and continuous optimization of ROI and acquisition costs.</p>
-            </div>
-            <div class="horizontal-card">
-                <div class="horizontal-card-num">03.</div>
-                <h3>CRM &amp; Marketing Automation</h3>
-                <p>Salesforce supervision, customer journey design, email marketing and lead nurturing flows that connect marketing to sales.</p>
-            </div>
-            <div class="horizontal-card">
-                <div class="horizontal-card-num">04.</div>
-                <h3>Data, Analytics &amp; Reporting</h3>
-                <p>KPI monitoring with GA4 and Looker Studio, dashboards, benchmarking and data-driven insights to guide business decisions.</p>
-            </div>
-            <div class="horizontal-card">
-                <div class="horizontal-card-num">05.</div>
-                <h3>Content, Social &amp; UX Writing</h3>
-                <p>Social media management, tone of voice, UX writing and SEO/SEM/GEO to build visibility, community and engagement.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- MOOD BANNER 1 -->
-    <div class="parallax-mood-fullscreen">
-        <div class="parallax-mood-overlay">
-            <h4>"Transforming complex ideas into simple, elegant products."</h4>
-        </div>
-    </div>
-
-    <!-- PROJECTS ARCHIVE -->
-    <section id="projects">
-        <div class="section-header reveal-on-scroll">
-            <span class="section-tag">Archive & Projects</span>
-            <h2 class="section-title">Selected Works</h2>
-        </div>
-
-        <!-- 1. AUTOSTAR FLAMINIA -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">Autostar Flaminia</h3>
-                <p class="agency-intro">Marketing Coordinator</p>
-            </div>
-
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/56XhZKFVFeylLeAELp6pdE?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/4488643/pexels-photo-4488643.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Autostar Neon Car">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Digital Strategy & Rebranding</div>
-                        <div class="project-desc">Digital Project Management for rebranding, Online Branding, Marketing Automation, and Customer Journey Renewal.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+18%</div>
-                            <div class="metric-label">Perf. ADV & Lead Generation</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/8648196/pexels-photo-8648196.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Autostar Car Detailing">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Growth & Automation</div>
-                        <div class="project-desc">Digital Advertising, Budgeting, KPI Monitoring, Reporting, Digital Analysis, and Agentic Marketing Implementation.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">CRM</div>
-                            <div class="metric-label">Salesforce Supervision</div>
-                        </div>
-                    </div>
+    <main id="top">
+        <header class="hero">
+            <img class="hero-art" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="">
+            <h1 class="hero-title" aria-label="Amin Abu Islaih">
+                <span class="line"><span>Amin</span></span>
+                <span class="line"><span>Abu</span></span>
+                <span class="line"><span>Islaih<span class="dot">.</span></span></span>
+            </h1>
+            <div class="hero-foot">
+                <p class="hero-intro">Digital marketing and CRM strategist in Rome. Seven years turning campaigns into results you can measure.
+                    <em>Selected Works 2026: 7 chapters of my career, each with its own song.</em></p>
+                <div class="hero-actions">
+                    <button class="btn btn-gold js-start" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>Play the soundtrack</button>
+                    <a class="btn btn-line" href="Amin_CV-ENG.pdf" download>Download CV</a>
                 </div>
             </div>
-        </div>
+        </header>
 
-        <!-- 2. TOGETHER -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">Together</h3>
-                <p class="agency-intro">Senior Digital Analyst</p>
-            </div>
+        <p class="roll">Brands I've worked on: <b>Vodafone Business</b>, <b>Lamborghini</b>, <b>Loro Piana</b>, <b>Enel X Way</b>, <b>Telepass</b>, <b>Costa Crociere</b>, <b>Maserati</b>, <b>Enel</b>, <b>Cinecittà</b>, <b>Terna</b>.</p>
 
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/269XSeQhDrWEotMALJaACW?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/33000152/pexels-photo-33000152.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Together Crypto Trend Analytics">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Data Analysis & Reporting</div>
-                        <div class="project-desc">Comprehensive Data Analysis, Reporting, and continuous KPI Monitoring for multi-channel performance.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">Analytics</div>
-                            <div class="metric-label">Data Driven</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/13618667/pexels-photo-13618667.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Together Costa Ferry Port">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Search Engine Marketing</div>
-                        <div class="project-desc">Strategic execution of SEO, GEO, and SEM campaigns aimed at increasing organic and paid visibility.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">SEO / SEM</div>
-                            <div class="metric-label">Search Strategy</div>
-                        </div>
-                    </div>
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="about-grid">
+                <h2 class="about-lead" id="about-title">I studied Letters, then spent seven years making words and numbers work together.</h2>
+                <div class="about-text">
+                    <p>Today I'm Marketing Coordinator at Autostar Flaminia, a dealer group with 12 automotive brands, where I manage a €1.8M marketing budget, the marketing and BDC teams and our suppliers.</p>
+                    <p>Before that I worked in agencies (JAKALA, DST, Cappelli Identity Design) and in the non-profit sector (LAV), and I founded ColorY*, a community telling the stories of second-generation Italians.</p>
+                    <p>I connect strategy, CRM and data so that every marketing euro can be measured.</p>
                 </div>
             </div>
 
-            <div class="agency-summary-banner">
+            <ul class="skills" aria-label="What I do">
+                <li><h3>Digital strategy</h3><p>Omnichannel strategies across owned, paid and earned media, brand positioning and storytelling frameworks that turn vision and mission into growth.</p></li>
+                <li><h3>Performance &amp; advertising</h3><p>Meta and Google Ads campaigns for lead generation and conversion, budget allocation and continuous optimisation of ROI and acquisition costs.</p></li>
+                <li><h3>CRM &amp; automation</h3><p>Salesforce supervision, customer journey design, email marketing and lead nurturing flows that connect marketing to sales.</p></li>
+                <li><h3>Data &amp; reporting</h3><p>KPI monitoring with GA4 and Looker Studio, dashboards, benchmarking and data-driven insights to guide business decisions.</p></li>
+                <li><h3>Content &amp; social</h3><p>Social media management, tone of voice, UX writing and SEO, SEM and GEO to build visibility, community and engagement.</p></li>
+            </ul>
+        </section>
+
+        <section class="tracklist" id="tracklist" aria-labelledby="tracklist-title">
+            <div class="tracklist-head">
+                <h2 id="tracklist-title">Tracklist</h2>
+                <p>Every chapter of my career has a song. <b>Press play once and keep scrolling</b>: the music changes with each chapter.</p>
+            </div>
+
+      <section class="track" id="track-1" data-uri="spotify:track:56XhZKFVFeylLeAELp6pdE" data-name="Autostar Flaminia" data-no="01">
+        <header class="track-meta">
+          <span class="track-no">01</span>
+          <h3 class="track-name">Autostar Flaminia</h3>
+          <p class="track-role">Marketing Coordinator<span class="track-period">2026 – now</span></p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+          <dl class="facts"><div><dt>€1.8M</dt><dd>Marketing budget managed</dd></div><div><dt>12</dt><dd>Automotive brands</dd></div></dl>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/4488643/pexels-photo-4488643.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Autostar Neon Car" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Digital Strategy &amp; Rebranding</h4>
+                <p>Digital project management for the rebranding, online branding, marketing automation and a renewed customer journey.</p>
+              <div class="card-metric"><span class="metric-value">+18%</span><span class="metric-label">Advertising and lead generation performance</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/8648196/pexels-photo-8648196.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Autostar Car Detailing" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Growth &amp; Automation</h4>
+                <p>Digital advertising, budgeting, KPI monitoring, reporting, digital analysis and agentic marketing implementation.</p>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="track" id="track-2" data-uri="spotify:track:269XSeQhDrWEotMALJaACW" data-name="Together" data-no="02">
+        <header class="track-meta">
+          <span class="track-no">02</span>
+          <h3 class="track-name">Together</h3>
+          <p class="track-role">Senior Digital Analyst<span class="track-period">Freelance, 2026 – now</span></p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+          <p class="clients"><span>Key clients</span>Maserati / Costa Crociere / Enel</p>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/33000152/pexels-photo-33000152.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Together Crypto Trend Analytics" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Data Analysis &amp; Reporting</h4>
+                <p>Data analysis, reporting and continuous KPI monitoring of multichannel performance.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/13618667/pexels-photo-13618667.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Together Costa Ferry Port" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Search Engine Marketing</h4>
+                <p>SEO, GEO and SEM campaigns to grow organic and paid visibility.</p>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="track" id="track-3" data-uri="spotify:track:54KFQB6N4pn926IUUYZGzK" data-name="ColorY*" data-no="03">
+        <header class="track-meta">
+          <span class="track-no">03</span>
+          <h3 class="track-name">ColorY*</h3>
+          <p class="track-role">Founder &amp; Strategist<span class="track-period">2021 – 2026</span></p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/8832725/pexels-photo-8832725.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Colory Hands" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Website &amp; Community</h4>
+                <p>UX and UI writing and inclusive storytelling to launch the ColorY* website around diversity and inclusion.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/32634570/pexels-photo-32634570.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Colory Media" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Newsletter &amp; Media</h4>
+                <p>A newsletter ecosystem to engage the community and recruit voices for original video content.</p>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="track" id="track-4" data-uri="spotify:track:09wrW4mdaoBrOFY6KSR94h" data-name="LAV" data-no="04">
+        <header class="track-meta">
+          <span class="track-no">04</span>
+          <h3 class="track-name">LAV</h3>
+          <p class="track-role">Senior Digital Strategist<span class="track-period">2023 – 2026</span></p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+          <dl class="facts"><div><dt>€386K</dt><dd>Digital budget managed</dd></div></dl>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/32361074/pexels-photo-32361074.jpeg?auto=compress&cs=tinysrgb&w=800" alt="LAV Elephant" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Social Media Strategy</h4>
+                <p>Digital strategy across all properties, with lead generation and conversion campaigns.</p>
+              <div class="card-metric"><span class="metric-value">+145%</span><span class="metric-label">Users and followers</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/28673261/pexels-photo-28673261.jpeg?auto=compress&cs=tinysrgb&w=800" alt="LAV Deer" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Web Content &amp; Funnel</h4>
+                <p>Website optimisation, GA4 and Looker Studio tracking, and smoother donation flows.</p>
+              <div class="card-metric"><span class="metric-value">+78%</span><span class="metric-label">Digital revenue growth</span></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <blockquote class="interlude">
+        <p>Creating a strong storytelling framework to tell a brand's vision and mission.</p>
+      </blockquote>
+      <section class="track" id="track-5" data-uri="spotify:track:6N22FZs2ZhPBYi3b9XPajV" data-name="DST" data-no="05">
+        <header class="track-meta">
+          <span class="track-no">05</span>
+          <h3 class="track-name">DST</h3>
+          <p class="track-role">Digital Strategist</p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+          <p class="clients"><span>Key clients</span>Telepass / Enel / Enel X Way</p>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/9799743/pexels-photo-9799743.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Enel X Way" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Enel X Way</h4>
+                <p>Brand awareness and digital strategy for electric mobility, with a storytelling framework for vision, mission and pillars.</p>
+              <div class="card-metric"><span class="metric-value">+122%</span><span class="metric-label">Social followers</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/29474094/pexels-photo-29474094.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Telepass NFT" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Telepass NFT Campaign</h4>
+                <p>An NFT campaign built on innovation and diversification to renew a mature mobility brand.</p>
+              <div class="card-metric"><span class="metric-value">+19%</span><span class="metric-label">Users and sessions</span></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="track" id="track-6" data-uri="spotify:track:6Rqn2GFlmvmV4w9Ala0I1e" data-name="JAKALA" data-no="06">
+        <header class="track-meta">
+          <span class="track-no">06</span>
+          <h3 class="track-name">JAKALA</h3>
+          <p class="track-role">Digital Strategist<span class="track-period">2019 – 2023</span></p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+          <p class="clients"><span>Key clients</span>Vodafone / Loro Piana / Lamborghini</p>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/15244865/pexels-photo-15244865.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vodafone Business" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Vodafone Business</h4>
+                <p>Design guidelines, UX writing and a tone of voice used across every line of communication.</p>
+              <div class="card-metric"><span class="metric-value">+9%</span><span class="metric-label">Email OR, CTOR and CR</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/35497785/pexels-photo-35497785.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lamborghini" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Lamborghini</h4>
+                <p>An internal communication plan for salespeople to share “Lamborghini Success”, with high-end landing pages.</p>
+              <div class="card-metric"><span class="metric-value">12</span><span class="metric-label">New customer acquisition journeys</span></div>
+              </div>
+            </article>
+        </div>
+      </section>
+      <section class="track" id="track-7" data-uri="spotify:track:1B3TX5FbmcVROMv2riOwyE" data-name="Cappelli Identity Design" data-no="07">
+        <header class="track-meta">
+          <span class="track-no">07</span>
+          <h3 class="track-name">Cappelli Identity Design</h3>
+          <p class="track-role">Digital Strategist</p>
+          <button class="track-play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="track-play-label">Play this track</span></button>
+          <p class="clients"><span>Key clients</span>Cinecittà / MIC / Terna / RUFA</p>
+        </header>
+        <div class="track-cards">
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/30488847/pexels-photo-30488847.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cinecittà" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>Cinecittà si Mostra</h4>
+                <p>Social media management, content creation, advertising and reporting for Cinecittà, in an institutional tone of voice.</p>
+              <div class="card-metric"><span class="metric-value">+109%</span><span class="metric-label">New followers</span></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card-img"><img src="https://images.pexels.com/photos/15437274/pexels-photo-15437274.jpeg?auto=compress&cs=tinysrgb&w=800" alt="RUFA" loading="lazy" width="800" height="800"></div>
+              <div class="card-body">
+                <h4>RUFA, Fine Arts</h4>
+                <p>Communication for the home of design, fashion and arts, with creative advertising to reach new prospects.</p>
+              <div class="card-metric"><span class="metric-value">+11%</span><span class="metric-label">Students from digital ads</span></div>
+              </div>
+            </article>
+        </div>
+      </section>
+        </section>
+
+        <section class="contact" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Let's work<br>together<span>.</span></h2>
+            <div class="contact-row">
                 <div>
-                    <span class="agency-clients-list">Key Clients</span>
-                    <p style="color:#fff; font-weight:700; margin-top:0.3rem;">Maserati • Costa Crociere • Enel</p>
+                    <p>I'm open to new roles in digital marketing, CRM and marketing strategy, in Rome or remote.</p>
+                    <a class="mail-link" href="mailto:amin.abuislaih1011@gmail.com">amin.abuislaih1011@gmail.com</a>
                 </div>
-                <div>
-                    <div class="agency-summary-number">KPI</div>
-                    <div class="agency-summary-label">Advanced Multi-Channel Monitoring</div>
-                </div>
-                <div>
-                    <div class="agency-summary-number">Data</div>
-                    <div class="agency-summary-label">Reporting & Search Optimization</div>
+                <div class="contact-actions">
+                    <a class="btn btn-gold" href="mailto:amin.abuislaih1011@gmail.com">Email me</a>
+                    <a class="btn btn-line" href="https://www.linkedin.com/in/amin-abu-islaih/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a class="btn btn-line" href="Amin_CV-ENG.pdf" download>Download CV</a>
                 </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-        <!-- 3. COLORY* -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">Colory*</h3>
-                <p class="agency-intro">Founder & Strategist</p>
-            </div>
-
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/54KFQB6N4pn926IUUYZGzK?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/8832725/pexels-photo-8832725.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Colory Hands">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Website & Community</div>
-                        <div class="project-desc">UX & UI Writing and inclusive storytelling to launch Colory* website, highlighting diversity & inclusion principles.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">DEI</div>
-                            <div class="metric-label">Diversity & Inclusion</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/32634570/pexels-photo-32634570.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Colory Media">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Newsletter & Media</div>
-                        <div class="project-desc">Designing a newsletter ecosystem to engage the community and drive recruiting for original video content.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">Direct</div>
-                            <div class="metric-label">Community Funnel</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4. LAV -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">LAV</h3>
-                <p class="agency-intro">Senior Digital Strategist</p>
-            </div>
-
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/09wrW4mdaoBrOFY6KSR94h?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/32361074/pexels-photo-32361074.jpeg?auto=compress&cs=tinysrgb&w=800" alt="LAV Elephant">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Social Media Strategy</div>
-                        <div class="project-desc">Digital strategy across all properties. Executed digital lead generation and conversion campaigns.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+145%</div>
-                            <div class="metric-label">Users & Followers</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/28673261/pexels-photo-28673261.jpeg?auto=compress&cs=tinysrgb&w=800" alt="LAV Deer">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Web Content & Funnel</div>
-                        <div class="project-desc">Optimizing website assets, tracking GA4 & Looker Studio metrics, and building smooth donation flows.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+78%</div>
-                            <div class="metric-label">Digital Income Growth</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- MOOD BANNER 2 -->
-        <div class="parallax-mood-fullscreen" style="margin-top: 3.5rem;">
-            <div class="parallax-mood-overlay">
-                <h4>"Creating a strong storytelling framework to narrate Vision & Mission."</h4>
-            </div>
-        </div>
-
-        <!-- 5. DST -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">DST</h3>
-                <p class="agency-intro">Digital Strategist</p>
-            </div>
-
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/6N22FZs2ZhPBYi3b9XPajV?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/9799743/pexels-photo-9799743.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Enel X Way">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Enel X Way</div>
-                        <div class="project-desc">Brand Awareness & Digital Strategy for electric mobility. Storytelling framework for Vision, Mission & Pillars.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+122%</div>
-                            <div class="metric-label">Social Followers</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/29474094/pexels-photo-29474094.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Telepass NFT">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Telepass NFT Campaign</div>
-                        <div class="project-desc">NFT campaign focusing on innovation and diversification to renew a mature mobility brand.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+19%</div>
-                            <div class="metric-label">Users & Sessions</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="agency-summary-banner">
-                <div>
-                    <span class="agency-clients-list">Key Clients</span>
-                    <p style="color:#fff; font-weight:700; margin-top:0.3rem;">Telepass • Enel • Enel X Way</p>
-                </div>
-                <div>
-                    <div class="agency-summary-number">+122%</div>
-                    <div class="agency-summary-label">Social followers growth</div>
-                </div>
-                <div>
-                    <div class="agency-summary-number">+19%</div>
-                    <div class="agency-summary-label">New users and web sessions</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 6. JAKALA -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">JAKALA</h3>
-                <p class="agency-intro">Digital Strategist</p>
-            </div>
-
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/6Rqn2GFlmvmV4w9Ala0I1e?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/15244865/pexels-photo-15244865.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Vodafone Business">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Vodafone Business</div>
-                        <div class="project-desc">Developing design guidelines, UX Writing and Tone of Voice used on copies across every line of communication.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+9%</div>
-                            <div class="metric-label">Email Conversion Rate</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/35497785/pexels-photo-35497785.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Lamborghini">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Lamborghini</div>
-                        <div class="project-desc">Internal Communication plan for salesmen to share "Lamborghini Success", with high-end landing pages.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+12</div>
-                            <div class="metric-label">Customer Journeys</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="agency-summary-banner">
-                <div>
-                    <span class="agency-clients-list">Key Clients</span>
-                    <p style="color:#fff; font-weight:700; margin-top:0.3rem;">Vodafone • Loro Piana • Lamborghini</p>
-                </div>
-                <div>
-                    <div class="agency-summary-number">+12</div>
-                    <div class="agency-summary-label">New customer acquisition journeys</div>
-                </div>
-                <div>
-                    <div class="agency-summary-number">+9%</div>
-                    <div class="agency-summary-label">OR, CTOR and CR on email marketing</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 7. CAPPELLI IDENTITY DESIGN -->
-        <div class="agency-block reveal-on-scroll">
-            <div class="agency-header">
-                <h3 class="agency-name">Cappelli Identity Design</h3>
-                <p class="agency-intro">Digital Strategist</p>
-            </div>
-
-            <div class="spotify-wrapper">
-                <iframe src="https://open.spotify.com/embed/track/1B3TX5FbmcVROMv2riOwyE?utm_source=generator" width="100%" height="152" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-            </div>
-
-            <div class="editorial-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/30488847/pexels-photo-30488847.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cinecittà">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">Cinecittà si Mostra</div>
-                        <div class="project-desc">Social Media Management, Content Creation, Advertising, and Reporting for Cinecittà. Managing an institutional tone of voice.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+109%</div>
-                            <div class="metric-label">New Followers</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-img">
-                        <img src="https://images.pexels.com/photos/15437274/pexels-photo-15437274.jpeg?auto=compress&cs=tinysrgb&w=800" alt="RUFA">
-                    </div>
-                    <div class="project-content">
-                        <div class="project-title">RUFA - Fine Arts</div>
-                        <div class="project-desc">Communication for the Home of Design, Fashion, and Arts. Creative ADV strategies to reach new prospects.</div>
-                        <div class="project-metrics">
-                            <div class="metric-value">+11%</div>
-                            <div class="metric-label">Students ADV</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="agency-summary-banner">
-                <div>
-                    <span class="agency-clients-list">Key Clients</span>
-                    <p style="color:#fff; font-weight:700; margin-top:0.3rem;">Cinecittà • MIC • Terna • RUFA</p>
-                </div>
-                <div>
-                    <div class="agency-summary-number">+109%</div>
-                    <div class="agency-summary-label">New followers gained on Social Accounts</div>
-                </div>
-                <div>
-                    <div class="agency-summary-number">+11%</div>
-                    <div class="agency-summary-label">New students obtained from Digital ADV</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="reveal-on-scroll">
-        <div class="contact-box">
-            <span class="section-tag">Let's connect</span>
-            <h2 class="section-title">Ready to work together?</h2>
-            <p style="color: var(--text-muted); margin-top: 1rem;">I am open to discussing new strategic opportunities and creative direction projects.</p>
-            <div class="contact-actions">
-                <a href="mailto:amin.abuislaih1011@gmail.com" class="btn-contact">Get In Touch</a>
-                <a href="https://www.linkedin.com/in/amin-abu-islaih/" class="btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="Amin_Abu_Islaih_CV.pdf" class="btn-ghost" download>Download CV</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 Amin Abu Islaih. All rights reserved.</p>
+        <p>&copy; 2026 Amin Abu Islaih</p>
+        <p>Music via Spotify. Previews play for 30 seconds unless you're logged in.</p>
     </footer>
 
-    <!-- SCRIPTS -->
+    <aside class="player" aria-label="Now playing" aria-hidden="true">
+        <div class="player-head">
+            <p class="player-title"><small>Now playing</small><span class="js-now">Tracklist</span></p>
+            <button class="player-close" type="button">Turn sound off</button>
+        </div>
+        <div class="player-embed"><div id="spotify-embed"></div></div>
+        <p class="player-note js-note" hidden>If the song doesn't start, press play in the player.</p>
+    </aside>
+
     <script>
-        const hidePreloader = () => document.getElementById('preloader').classList.add('loaded');
-        window.addEventListener('load', () => setTimeout(hidePreloader, 600));
-        setTimeout(hidePreloader, 2500); // non blocca mai la pagina se il caricamento è lento
+    (() => {
+        const tracks = [...document.querySelectorAll('.track')];
+        const toggle = document.querySelector('.sound-toggle');
+        const toggleLabel = toggle.querySelector('.sound-label');
+        const player = document.querySelector('.player');
+        const nowEl = document.querySelector('.js-now');
+        const noteEl = document.querySelector('.js-note');
 
-        const cursor = document.getElementById('custom-cursor');
-        if (cursor && window.innerWidth > 992) {
-            window.addEventListener('mousemove', (e) => {
-                cursor.style.left = `${e.clientX}px`;
-                cursor.style.top = `${e.clientY}px`;
-            });
-            document.querySelectorAll('a, button, .project-card, .horizontal-card').forEach(elem => {
-                elem.addEventListener('mouseenter', () => cursor.classList.add('hovered'));
-                elem.addEventListener('mouseleave', () => cursor.classList.remove('hovered'));
+        let soundOn = false;
+        let controller = null;      // Spotify EmbedController
+        let fallback = false;       // plain iframe if the API can't load
+        let apiRequested = false;
+        let currentUri = null;
+        let activeTrack = tracks[0];
+        let wantPlay = false;
+
+        const idOf = uri => uri.split(':').pop();
+
+        function setPlayingUI(playing) {
+            toggle.classList.toggle('is-playing', playing);
+            tracks.forEach(t => {
+                const on = playing && t.dataset.uri === currentUri;
+                const btn = t.querySelector('.track-play');
+                btn.classList.toggle('is-playing', on);
+                btn.setAttribute('aria-pressed', on);
+                btn.querySelector('.track-play-label').textContent = on ? 'Now playing' : 'Play this track';
             });
         }
 
-        const revealElements = document.querySelectorAll('.reveal-on-scroll');
-        if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        io.unobserve(entry.target);
+        function updateNow(track) {
+            nowEl.textContent = track ? track.dataset.no + '  ' + track.dataset.name : 'Tracklist';
+        }
+
+        function loadApi() {
+            if (apiRequested) return;
+            apiRequested = true;
+            window.onSpotifyIframeApiReady = (IFrameAPI) => {
+                IFrameAPI.createController(
+                    document.getElementById('spotify-embed'),
+                    { uri: activeTrack.dataset.uri, width: '100%', height: 80 },
+                    (ctrl) => {
+                        controller = ctrl;
+                        currentUri = activeTrack.dataset.uri;
+                        ctrl.addListener('ready', () => { if (wantPlay && soundOn) { ctrl.play(); } });
+                        ctrl.addListener('playback_update', (e) => {
+                            const paused = e.data.isPaused;
+                            if (!paused) wantPlay = false;
+                            setPlayingUI(soundOn && !paused);
+                        });
+                        if (soundOn) { wantPlay = true; ctrl.play(); }
                     }
-                });
-            }, { rootMargin: '0px 0px -50px 0px' });
-            revealElements.forEach(el => io.observe(el));
-        } else {
-            revealElements.forEach(el => el.classList.add('is-visible'));
+                );
+            };
+            const s = document.createElement('script');
+            s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+            s.async = true;
+            s.onerror = useFallback;
+            document.body.appendChild(s);
+            setTimeout(() => { if (!controller) useFallback(); }, 7000);
         }
+
+        function useFallback() {
+            if (controller || fallback) return;
+            fallback = true;
+            noteEl.hidden = false;
+            showInIframe(activeTrack);
+        }
+
+        function showInIframe(track) {
+            const box = document.querySelector('.player-embed');
+            box.innerHTML = '<iframe title="Spotify player" src="https://open.spotify.com/embed/track/' + idOf(track.dataset.uri) +
+                '?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+            currentUri = track.dataset.uri;
+        }
+
+        function playTrack(track) {
+            activeTrack = track;
+            updateNow(track);
+            if (fallback) { if (currentUri !== track.dataset.uri) showInIframe(track); return; }
+            if (!controller) { wantPlay = true; loadApi(); return; }
+            wantPlay = true;
+            if (currentUri !== track.dataset.uri) {
+                currentUri = track.dataset.uri;
+                controller.loadUri(track.dataset.uri);
+                // some browsers skip the 'ready' event after loadUri: try again shortly after
+                setTimeout(() => { if (wantPlay && soundOn) controller.play(); }, 1200);
+            } else {
+                controller.play();
+            }
+        }
+
+        function soundStart(track) {
+            soundOn = true;
+            toggle.setAttribute('aria-pressed', 'true');
+            toggle.setAttribute('aria-label', 'Turn the soundtrack off');
+            toggleLabel.textContent = 'Sound on';
+            player.classList.add('is-open');
+            player.setAttribute('aria-hidden', 'false');
+            playTrack(track || activeTrack);
+        }
+
+        function soundStop() {
+            soundOn = false;
+            wantPlay = false;
+            toggle.setAttribute('aria-pressed', 'false');
+            toggle.setAttribute('aria-label', 'Turn the soundtrack on');
+            toggleLabel.textContent = 'Sound off';
+            player.classList.remove('is-open');
+            player.setAttribute('aria-hidden', 'true');
+            if (controller) controller.pause();
+            if (fallback) document.querySelector('.player-embed').innerHTML = '';
+            if (fallback) currentUri = null;
+            setPlayingUI(false);
+        }
+
+        toggle.addEventListener('click', () => soundOn ? soundStop() : soundStart());
+        document.querySelector('.player-close').addEventListener('click', soundStop);
+        document.querySelectorAll('.js-start').forEach(b => b.addEventListener('click', () => {
+            soundStart(activeTrack);
+        }));
+        tracks.forEach(t => t.querySelector('.track-play').addEventListener('click', () => {
+            if (soundOn && currentUri === t.dataset.uri && t.querySelector('.track-play').classList.contains('is-playing')) {
+                soundStop();
+            } else {
+                soundStart(t);
+            }
+        }));
+
+        // The track in the middle of the screen becomes the current one;
+        // with sound on, its song starts playing.
+        let settle;
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const t = entry.target;
+                    tracks.forEach(x => x.classList.toggle('is-current', x === t));
+                    clearTimeout(settle);
+                    // wait until the reader stops on a chapter before switching song
+                    settle = setTimeout(() => {
+                        if (!t.classList.contains('is-current')) return;
+                        if (t === activeTrack && currentUri === t.dataset.uri) return;
+                        activeTrack = t;
+                        if (soundOn) playTrack(t); else updateNow(t);
+                    }, 600);
+                });
+            }, { rootMargin: '-45% 0px -45% 0px' });
+            tracks.forEach(t => io.observe(t));
+        }
+    })();
     </script>
 </body>
 </html>
